@@ -41,3 +41,4 @@ Live Demo: [add Vercel URL here]
 
 ### What I Learned
 During the development of this project, I gained hands-on experience using the Next.js 15 App Router. Managing client state alongside dynamic client-side filtering and search logic in a single-page list application was highly intuitive. Implementing client-side persistent storage helpers (with proper server-side rendering guards to avoid hydration mismatches) helped reinforce React hydration safety patterns. Finally, building components like `BookmarkButton` with nested event handling constraints (`stopPropagation`) reinforced good event propagation practices in React.
+# open-source-project-explorer
