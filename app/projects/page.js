@@ -72,13 +72,13 @@ function ProjectsContent() {
   }, [searchTerm, activeDomain, activeDifficulty, beginnerFriendlyOnly, goodFirstIssueOnly, sortBy]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 max-w-6xl mx-auto py-4">
       <div>
-        <h1 className="text-3xl font-extrabold text-slate-100 mb-2">Explore Open Source Projects</h1>
-        <p className="text-slate-400 text-sm">Find projects that match your skills, interest, and experience level.</p>
+        <h1 className="text-xl font-bold text-text-primary mb-1 uppercase font-mono">/projects</h1>
+        <p className="text-text-secondary text-xs">Search and filter active open-source projects.</p>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <SearchBar value={searchTerm} onChange={setSearchTerm} />
 
         <FilterBar
@@ -96,9 +96,9 @@ function ProjectsContent() {
         />
       </div>
 
-      <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-        <span className="text-sm font-semibold text-slate-400">
-          {filteredProjects.length} {filteredProjects.length === 1 ? 'project' : 'projects'} found
+      <div className="flex items-center justify-between border-b border-border-app pb-2">
+        <span className="text-xs font-mono font-bold text-text-secondary">
+          {filteredProjects.length} {filteredProjects.length === 1 ? 'RECORD' : 'RECORDS'} MATCHED
         </span>
       </div>
 
@@ -111,7 +111,7 @@ export default function ProjectsPage() {
   return (
     <Suspense fallback={
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-teal-500"></div>
+        <div className="font-mono text-xs text-text-secondary animate-pulse">[ LOAD_DATA... ]</div>
       </div>
     }>
       <ProjectsContent />

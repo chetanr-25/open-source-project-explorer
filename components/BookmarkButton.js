@@ -15,13 +15,13 @@ export default function BookmarkButton({ id }) {
   return (
     <button
       onClick={handleClick}
-      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 border ${
+      className={`px-2.5 py-1.5 rounded-[6px] text-xs font-mono transition-all duration-150 border ${
         saved
-          ? 'bg-teal-600 border-teal-500 text-white hover:bg-teal-700'
-          : 'bg-transparent border-slate-600 text-slate-300 hover:border-teal-400 hover:text-teal-400'
+          ? 'bg-accent-bg border-accent-app text-accent-app'
+          : 'bg-transparent border-border-app text-text-secondary hover:border-text-primary hover:text-text-primary'
       }`}
     >
-      {saved ? 'Saved ✓' : 'Save'}
+      {saved ? 'SAVED ✓' : 'SAVE'}
     </button>
   );
 }

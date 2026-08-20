@@ -13,14 +13,14 @@ export default function ProjectDetailsPage() {
   if (!project) {
     return (
       <div className="flex flex-col items-center justify-center text-center min-h-[400px] max-w-md mx-auto py-12">
-        <div className="text-5xl mb-4">⚠️</div>
-        <h2 className="text-2xl font-bold text-slate-100 mb-2">Project Not Found</h2>
-        <p className="text-slate-400 text-sm mb-6">
-          The project with ID "{id}" could not be found or has been removed from our catalog.
+        <div className="font-mono text-sm text-text-secondary mb-3">[ 0x404 ]</div>
+        <h2 className="text-sm font-bold text-text-primary uppercase tracking-wider mb-2">Project Not Found</h2>
+        <p className="text-text-secondary text-xs mb-6">
+          The requested project record could not be found.
         </p>
         <Link href="/projects">
-          <span className="px-5 py-2.5 bg-slate-800 border border-slate-700 hover:border-teal-500 text-slate-300 hover:text-teal-400 font-semibold rounded-xl transition-all duration-200 cursor-pointer">
-            ← Back to Projects
+          <span className="px-3 py-1.5 bg-surface-app border border-border-app hover:border-text-secondary text-text-secondary hover:text-text-primary font-mono text-xs rounded-[6px] transition-all duration-150 cursor-pointer">
+            ← BACK_TO_PROJECTS
           </span>
         </Link>
       </div>
@@ -28,10 +28,10 @@ export default function ProjectDetailsPage() {
   }
 
   return (
-    <div className="space-y-6">
-      <div className="max-w-4xl mx-auto">
-        <Link href="/projects" className="text-sm text-teal-400 hover:text-teal-300 font-semibold inline-flex items-center gap-1 transition-colors">
-          <span>← Back to Projects</span>
+    <div className="space-y-4 max-w-4xl mx-auto py-4">
+      <div className="flex">
+        <Link href="/projects" className="text-xs font-mono text-text-secondary hover:text-accent-app transition-colors">
+          ← BACK_TO_PROJECTS
         </Link>
       </div>
       <ProjectDetails project={project} />

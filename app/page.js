@@ -15,50 +15,51 @@ export default function HomePage() {
     .slice(0, 3);
 
   return (
-    <div className="space-y-16 py-8">
-      {/* Hero Section */}
-      <section className="text-center space-y-6 max-w-3xl mx-auto py-12">
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent pb-2">
-          Open Source Project Explorer
+    <div className="space-y-12 max-w-6xl mx-auto py-4">
+      {/* Left-aligned Intro Hero */}
+      <section className="space-y-4 max-w-2xl">
+        <h1 className="text-2xl font-bold tracking-tight text-text-primary uppercase font-mono">
+          /explorer/index
         </h1>
-        <p className="text-lg sm:text-xl text-slate-300 max-w-xl mx-auto leading-relaxed">
-          Find your next open-source contribution. Search, filter, and bookmark developer-friendly repositories.
+        <p className="text-sm text-text-secondary leading-relaxed">
+          A dedicated space for developers exploring open-source repositories. Browse curated projects, filter by difficulty or stack, and bookmark repositories for future contributions.
         </p>
-        <div className="pt-4">
+        <div className="pt-2">
           <Link href="/projects">
-            <span className="px-8 py-4 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-slate-950 font-bold rounded-xl shadow-lg shadow-teal-500/20 hover:shadow-teal-500/30 transition-all duration-200 inline-block hover:scale-[1.03] text-base cursor-pointer">
-              Explore Projects
+            <span className="px-4 py-2 bg-text-primary text-bg-app hover:bg-text-primary/95 text-xs font-mono font-bold rounded-[6px] transition-all duration-150 inline-block cursor-pointer">
+              RUN EXPLORER →
             </span>
           </Link>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
-        <div className="bg-slate-800/40 border border-slate-700/60 rounded-2xl p-6 text-center">
-          <div className="text-3xl font-extrabold text-teal-400">{totalProjects}</div>
-          <div className="text-sm text-slate-400 font-medium mt-1">Total Projects</div>
-        </div>
-        <div className="bg-slate-800/40 border border-slate-700/60 rounded-2xl p-6 text-center">
-          <div className="text-3xl font-extrabold text-emerald-400">{totalDomains}</div>
-          <div className="text-sm text-slate-400 font-medium mt-1">Domains Covered</div>
-        </div>
-        <div className="bg-slate-800/40 border border-slate-700/60 rounded-2xl p-6 text-center">
-          <div className="text-3xl font-extrabold text-cyan-400">{beginnerFriendlyCount}</div>
-          <div className="text-sm text-slate-400 font-medium mt-1">Beginner Friendly</div>
+      {/* Stats Block (Status-bar/Table Look) */}
+      <section className="border-y border-border-app py-4">
+        <div className="grid grid-cols-3 gap-8 divide-x divide-border-app max-w-3xl">
+          <div className="text-left pl-0">
+            <div className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Total Repos</div>
+            <div className="text-lg font-mono font-bold text-text-primary mt-1">{String(totalProjects).padStart(2, '0')}</div>
+          </div>
+          <div className="text-left pl-8">
+            <div className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Domains</div>
+            <div className="text-lg font-mono font-bold text-text-primary mt-1">{String(totalDomains).padStart(2, '0')}</div>
+          </div>
+          <div className="text-left pl-8">
+            <div className="text-xs font-mono font-bold text-text-secondary uppercase tracking-wider">Beginner Friendly</div>
+            <div className="text-lg font-mono font-bold text-text-primary mt-1">{String(beginnerFriendlyCount).padStart(2, '0')}</div>
+          </div>
         </div>
       </section>
 
       {/* Browse by Domain */}
-      <section className="space-y-6">
-        <div className="text-center">
-          <h2 className="text-2xl font-bold text-slate-100">Browse by Category</h2>
-          <p className="text-slate-400 text-sm mt-1">Select a domain to filter open-source projects</p>
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-xs font-bold text-text-secondary uppercase tracking-wider font-mono">/domains</h2>
         </div>
-        <div className="flex flex-wrap justify-center gap-3 max-w-3xl mx-auto">
+        <div className="flex flex-wrap gap-2">
           {uniqueDomains.map(domain => (
             <Link key={domain} href={`/projects?domain=${encodeURIComponent(domain)}`}>
-              <span className="px-4 py-2 bg-slate-800 border border-slate-700 hover:border-teal-500 hover:bg-slate-800/80 text-slate-300 hover:text-teal-400 text-sm font-semibold rounded-xl transition-all duration-200 cursor-pointer block">
+              <span className="px-3 py-1.5 bg-surface-app border border-border-app hover:border-text-secondary text-text-secondary hover:text-text-primary text-xs font-mono rounded-[6px] transition-all duration-150 cursor-pointer block uppercase">
                 {domain}
               </span>
             </Link>
@@ -67,15 +68,14 @@ export default function HomePage() {
       </section>
 
       {/* Featured Projects */}
-      <section className="space-y-6">
-        <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-          <h2 className="text-2xl font-bold text-slate-100">Featured Repositories</h2>
-          <Link href="/projects" className="text-sm text-teal-400 hover:text-teal-300 font-semibold flex items-center gap-1 transition-colors">
-            <span>View all</span>
-            <span>→</span>
+      <section className="space-y-4">
+        <div className="flex items-center justify-between border-b border-border-app pb-2">
+          <h2 className="text-xs font-bold text-text-secondary uppercase tracking-wider font-mono">/featured</h2>
+          <Link href="/projects" className="text-xs font-mono text-accent-app hover:text-accent-app/80 transition-colors">
+            VIEW_ALL →
           </Link>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {featuredProjects.map(project => (
             <ProjectCard key={project.id} project={project} />
           ))}

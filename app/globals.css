@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
+@theme {
+  --color-bg-app: var(--background);
+  --color-surface-app: var(--surface);
+  --color-border-app: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-accent-app: var(--accent);
+  --color-accent-bg: var(--accent-bg);
+
+  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  
+  --radius-app: 6px;
+}
+
 :root {
-  --background: #0f172a; /* slate-900 */
-  --foreground: #f1f5f9; /* slate-100 */
+  /* Default Dark Mode (Premium desaturated charcoal) */
+  --background: #0d0e10;
+  --surface: #131418;
+  --border: #202227;
+  --text-primary: #eaeaea;
+  --text-secondary: #8e939e;
+  --accent: #38bdf8;
+  --accent-bg: rgba(56, 189, 248, 0.1);
+}
+
+/* Optional Light mode class if toggled */
+.light {
+  --background: #fafaf9;
+  --surface: #ffffff;
+  --border: #e4e4e7;
+  --text-primary: #1a1b1e;
+  --text-secondary: #71717a;
+  --accent: #0284c7;
+  --accent-bg: rgba(2, 132, 199, 0.08);
 }
 
 body {
   background-color: var(--background);
-  color: var(--foreground);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
 }
 
-/* Custom scrollbar */
+/* Consistent theme transitions */
+*, *::before, *::after {
+  border-color: var(--border);
+  transition-property: background-color, border-color, text-color, fill, stroke, opacity, box-shadow, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Custom scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
+  background: var(--border);
+  border-radius: var(--radius-app);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: var(--text-secondary);
+}
+
+/* Utility to ensure monospace numbers and tags */
+.font-mono-custom {
+  font-family: var(--font-mono);
 }

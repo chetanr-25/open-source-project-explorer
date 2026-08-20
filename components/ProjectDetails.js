@@ -4,25 +4,25 @@ export default function ProjectDetails({ project }) {
   const { id, name, description, domain, technologies, difficulty, stars, beginnerFriendly, goodFirstIssue, githubUrl, addedAt } = project;
 
   const difficultyColors = {
-    Beginner: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    Intermediate: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    Advanced: 'bg-rose-500/10 text-rose-400 border-rose-500/20',
+    Beginner: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
+    Intermediate: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
+    Advanced: 'bg-rose-500/10 text-rose-500 border-rose-500/20',
   };
 
   const formattedDate = new Date(addedAt).toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric'
   });
 
   return (
-    <div className="bg-slate-800/50 border border-slate-700/80 rounded-2xl p-6 md:p-8 max-w-4xl mx-auto shadow-xl">
+    <div className="bg-surface-app border border-border-app rounded-[6px] p-6 md:p-8 max-w-4xl mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <span className="text-teal-400 text-xs font-semibold uppercase tracking-wider bg-teal-500/10 border border-teal-500/20 px-3 py-1 rounded-full">
-            {domain}
+          <span className="text-accent-app text-[10px] font-bold uppercase tracking-wider bg-accent-bg border border-accent-app/20 px-2.5 py-1 rounded-[6px] font-mono">
+            {domain.toUpperCase()}
           </span>
-          <h1 className="text-3xl font-extrabold text-slate-100 mt-3">{name}</h1>
+          <h1 className="text-xl font-bold text-text-primary mt-3 tracking-tight font-mono">{name}</h1>
         </div>
         <div className="flex items-center gap-3">
           <BookmarkButton id={id} />
@@ -30,24 +30,24 @@ export default function ProjectDetails({ project }) {
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="px-5 py-2 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-600 hover:to-emerald-600 text-slate-950 font-bold rounded-xl shadow-lg shadow-teal-500/10 transition-all duration-200 hover:scale-[1.02] inline-flex items-center gap-2"
+            className="px-4 py-2 bg-text-primary text-bg-app hover:bg-text-primary/95 text-xs font-mono font-bold rounded-[6px] transition-all duration-150 inline-flex items-center gap-1.5"
           >
-            <span>View on GitHub</span>
+            <span>VIEW ON GITHUB</span>
             <span>↗</span>
           </a>
         </div>
       </div>
 
-      <p className="text-slate-300 text-base md:text-lg mb-8 leading-relaxed">
+      <p className="text-text-secondary text-sm md:text-base mb-8 leading-relaxed">
         {description}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 border-t border-slate-700/60 pt-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 border-t border-border-app pt-8">
         <div>
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Technologies</h3>
-          <div className="flex flex-wrap gap-2">
+          <h3 className="text-xs font-bold text-text-secondary font-mono uppercase tracking-wider mb-3">Technologies</h3>
+          <div className="flex flex-wrap gap-1.5">
             {technologies.map(tech => (
-              <span key={tech} className="bg-slate-700/80 text-slate-200 text-sm px-3 py-1 rounded-lg border border-slate-600/30">
+              <span key={tech} className="bg-border-app/20 text-text-secondary font-mono text-[11px] px-2.5 py-1 rounded-[6px]">
                 {tech}
               </span>
             ))}
@@ -55,41 +55,41 @@ export default function ProjectDetails({ project }) {
         </div>
 
         <div>
-          <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-3">Project Metadata</h3>
-          <div className="flex flex-col gap-3">
-            <div className="flex justify-between items-center bg-slate-900/40 p-3 rounded-lg border border-slate-800">
-              <span className="text-slate-400 text-sm">Difficulty</span>
-              <span className={`px-2.5 py-0.5 rounded-full border text-xs font-bold uppercase tracking-wider ${difficultyColors[difficulty]}`}>
+          <h3 className="text-xs font-bold text-text-secondary font-mono uppercase tracking-wider mb-3">Repository Metadata</h3>
+          <div className="flex flex-col gap-2.5">
+            <div className="flex justify-between items-center bg-background p-3 rounded-[6px] border border-border-app">
+              <span className="text-text-secondary text-xs font-mono">DIFFICULTY</span>
+              <span className={`px-2 py-0.5 rounded-[6px] border text-[10px] font-bold uppercase ${difficultyColors[difficulty]}`}>
                 {difficulty}
               </span>
             </div>
 
-            <div className="flex justify-between items-center bg-slate-900/40 p-3 rounded-lg border border-slate-800">
-              <span className="text-slate-400 text-sm">Stars</span>
-              <span className="text-slate-200 font-semibold flex items-center gap-1">
-                <span>⭐</span> {stars.toLocaleString()}
+            <div className="flex justify-between items-center bg-background p-3 rounded-[6px] border border-border-app">
+              <span className="text-text-secondary text-xs font-mono">STARS</span>
+              <span className="text-text-primary font-mono text-xs font-bold flex items-center gap-1">
+                <span>★</span> {stars.toLocaleString()}
               </span>
             </div>
 
-            <div className="flex justify-between items-center bg-slate-900/40 p-3 rounded-lg border border-slate-800">
-              <span className="text-slate-400 text-sm">Added On</span>
-              <span className="text-slate-300 text-sm">{formattedDate}</span>
+            <div className="flex justify-between items-center bg-background p-3 rounded-[6px] border border-border-app">
+              <span className="text-text-secondary text-xs font-mono">ADDED_DATE</span>
+              <span className="text-text-primary font-mono text-xs font-bold">{formattedDate.toUpperCase()}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-3 border-t border-slate-700/60 pt-6">
+      <div className="flex flex-wrap gap-2.5 border-t border-border-app pt-6 font-mono">
         {beginnerFriendly && (
-          <div className="flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 px-3.5 py-1.5 rounded-xl text-xs font-bold">
-            <span>✨</span>
-            <span>Beginner Friendly (Great starting point!)</span>
+          <div className="flex items-center gap-2 bg-emerald-500/5 border border-emerald-500/10 text-emerald-500 px-3 py-1.5 rounded-[6px] text-[10px] font-bold uppercase">
+            <span className="font-mono">▸</span>
+            <span>Beginner Friendly</span>
           </div>
         )}
         {goodFirstIssue && (
-          <div className="flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 text-purple-400 px-3.5 py-1.5 rounded-xl text-xs font-bold">
-            <span>🏷️</span>
-            <span>Has "Good First Issues" available</span>
+          <div className="flex items-center gap-2 bg-purple-500/5 border border-purple-500/10 text-purple-400 px-3 py-1.5 rounded-[6px] text-[10px] font-bold uppercase">
+            <span className="font-mono">#</span>
+            <span>Good First Issues Available</span>
           </div>
         )}
       </div>
