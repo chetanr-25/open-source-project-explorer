@@ -1,97 +1,135 @@
 import BookmarkButton from './BookmarkButton';
+import Link from 'next/link';
+
+const DIFFICULTY_STYLES = {
+  Beginner:     'text-emerald-500 border-emerald-500/30 bg-emerald-500/[0.06]',
+  Intermediate: 'text-amber-400  border-amber-400/30  bg-amber-400/[0.06]',
+  Advanced:     'text-rose-500   border-rose-500/30   bg-rose-500/[0.06]',
+};
 
 export default function ProjectDetails({ project }) {
-  const { id, name, description, domain, technologies, difficulty, stars, beginnerFriendly, goodFirstIssue, githubUrl, addedAt } = project;
-
-  const difficultyColors = {
-    Beginner: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
-    Intermediate: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
-    Advanced: 'bg-rose-500/10 text-rose-500 border-rose-500/20',
-  };
+  const {
+    id, name, description, domain, technologies, difficulty,
+    stars, beginnerFriendly, goodFirstIssue, githubUrl, addedAt,
+  } = project;
 
   const formattedDate = new Date(addedAt).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
+    year: 'numeric', month: 'short', day: 'numeric',
   });
 
   return (
-    <div className="bg-surface-app border border-border-app rounded-[6px] p-6 md:p-8 max-w-4xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-        <div>
-          <span className="text-accent-app text-[10px] font-bold uppercase tracking-wider bg-accent-bg border border-accent-app/20 px-2.5 py-1 rounded-[6px] font-mono">
-            {domain.toUpperCase()}
-          </span>
-          <h1 className="text-xl font-bold text-text-primary mt-3 tracking-tight font-mono">{name}</h1>
-        </div>
-        <div className="flex items-center gap-3">
-          <BookmarkButton id={id} />
-          <a
-            href={githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 bg-text-primary text-bg-app hover:bg-text-primary/95 text-xs font-mono font-bold rounded-[6px] transition-all duration-150 inline-flex items-center gap-1.5"
-          >
-            <span>VIEW ON GITHUB</span>
-            <span>↗</span>
-          </a>
+    <div className="animate-fadein">
+      {/* Header card */}
+      <div className="bg-surface-app border border-border-app rounded-[4px] p-6 md:p-8 mb-4">
+        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+          <div className="flex-1 min-w-0">
+            {/* Breadcrumb path */}
+            <div className="font-mono text-[10px] text-text-muted mb-3 flex items-center gap-1">
+              <Link href="/projects" className="hover:text-accent-app transition-colors">projects</Link>
+              <span>/</span>
+              <span className="text-text-secondary">{domain.toLowerCase().replace(/ /g, '-')}</span>
+              <span>/</span>
+              <span className="text-accent-app">{name.toLowerCase().replace(/ /g, '-')}</span>
+            </div>
+
+            {/* Domain badge */}
+            <div className="mb-3">
+              <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-accent-app bg-accent-bg border border-accent-app/20 px-2 py-1 rounded-[3px]">
+                {domain}
+              </span>
+            </div>
+
+            <h1 className="text-2xl font-bold text-text-primary tracking-tight mb-3">{name}</h1>
+            <p className="text-text-secondary text-sm leading-relaxed">{description}</p>
+          </div>
+
+          {/* Action buttons */}
+          <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 flex-shrink-0">
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2 bg-text-primary text-bg-app hover:bg-text-primary/90 text-[10px] font-mono font-bold rounded-[4px] transition-all inline-flex items-center gap-1.5 tracking-wider"
+            >
+              VIEW ON GITHUB
+              <span>↗</span>
+            </a>
+            <BookmarkButton id={id} />
+          </div>
         </div>
       </div>
 
-      <p className="text-text-secondary text-sm md:text-base mb-8 leading-relaxed">
-        {description}
-      </p>
+      {/* Two-column detail grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8 border-t border-border-app pt-8">
-        <div>
-          <h3 className="text-xs font-bold text-text-secondary font-mono uppercase tracking-wider mb-3">Technologies</h3>
-          <div className="flex flex-wrap gap-1.5">
+        {/* Tech stack — 2 cols */}
+        <div className="md:col-span-2 bg-surface-app border border-border-app rounded-[4px] p-5">
+          <h3 className="font-mono text-[9px] font-bold text-text-muted uppercase tracking-widest mb-4">
+            Tech Stack
+          </h3>
+          <div className="flex flex-wrap gap-2">
             {technologies.map(tech => (
-              <span key={tech} className="bg-border-app/20 text-text-secondary font-mono text-[11px] px-2.5 py-1 rounded-[6px]">
+              <span
+                key={tech}
+                className="bg-surface-2 text-text-secondary font-mono text-xs px-3 py-1.5 rounded-[4px] border border-border-app hover:border-text-muted hover:text-text-primary transition-colors"
+              >
                 {tech}
               </span>
             ))}
           </div>
+
+          {/* Labels */}
+          {(beginnerFriendly || goodFirstIssue) && (
+            <div className="flex flex-wrap gap-2 mt-5 pt-5 border-t border-border-app">
+              {beginnerFriendly && (
+                <div className="flex items-center gap-2 bg-emerald-500/[0.06] border border-emerald-500/20 text-emerald-500 px-3 py-1.5 rounded-[4px] text-[10px] font-mono font-bold uppercase">
+                  <span>▸</span>
+                  <span>Beginner Friendly</span>
+                </div>
+              )}
+              {goodFirstIssue && (
+                <div className="flex items-center gap-2 bg-purple-500/[0.06] border border-purple-500/20 text-purple-400 px-3 py-1.5 rounded-[4px] text-[10px] font-mono font-bold uppercase">
+                  <span>#</span>
+                  <span>Good First Issue</span>
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
-        <div>
-          <h3 className="text-xs font-bold text-text-secondary font-mono uppercase tracking-wider mb-3">Repository Metadata</h3>
-          <div className="flex flex-col gap-2.5">
-            <div className="flex justify-between items-center bg-background p-3 rounded-[6px] border border-border-app">
-              <span className="text-text-secondary text-xs font-mono">DIFFICULTY</span>
-              <span className={`px-2 py-0.5 rounded-[6px] border text-[10px] font-bold uppercase ${difficultyColors[difficulty]}`}>
+        {/* Metadata sidebar — 1 col */}
+        <div className="bg-surface-app border border-border-app rounded-[4px] p-5 flex flex-col gap-0">
+          <h3 className="font-mono text-[9px] font-bold text-text-muted uppercase tracking-widest mb-4">
+            Repository Info
+          </h3>
+
+          {[
+            { label: 'DIFFICULTY', value: (
+              <span className={`font-mono text-[10px] px-2 py-px rounded-[3px] border font-bold uppercase ${DIFFICULTY_STYLES[difficulty]}`}>
                 {difficulty}
               </span>
-            </div>
-
-            <div className="flex justify-between items-center bg-background p-3 rounded-[6px] border border-border-app">
-              <span className="text-text-secondary text-xs font-mono">STARS</span>
-              <span className="text-text-primary font-mono text-xs font-bold flex items-center gap-1">
-                <span>★</span> {stars.toLocaleString()}
+            )},
+            { label: 'STARS', value: (
+              <span className="font-mono text-xs text-text-primary font-bold tabular-nums">
+                ★ {stars.toLocaleString()}
               </span>
+            )},
+            { label: 'DOMAIN', value: (
+              <span className="font-mono text-[10px] text-text-secondary">{domain}</span>
+            )},
+            { label: 'ADDED', value: (
+              <span className="font-mono text-[10px] text-text-secondary">{formattedDate}</span>
+            )},
+            { label: 'REPO_ID', value: (
+              <span className="font-mono text-[10px] text-text-muted">#{String(id).padStart(4, '0')}</span>
+            )},
+          ].map(({ label, value }) => (
+            <div key={label} className="flex items-center justify-between py-2.5 border-b border-border-app last:border-0">
+              <span className="font-mono text-[9px] font-bold text-text-muted uppercase tracking-wider">{label}</span>
+              {value}
             </div>
-
-            <div className="flex justify-between items-center bg-background p-3 rounded-[6px] border border-border-app">
-              <span className="text-text-secondary text-xs font-mono">ADDED_DATE</span>
-              <span className="text-text-primary font-mono text-xs font-bold">{formattedDate.toUpperCase()}</span>
-            </div>
-          </div>
+          ))}
         </div>
-      </div>
-
-      <div className="flex flex-wrap gap-2.5 border-t border-border-app pt-6 font-mono">
-        {beginnerFriendly && (
-          <div className="flex items-center gap-2 bg-emerald-500/5 border border-emerald-500/10 text-emerald-500 px-3 py-1.5 rounded-[6px] text-[10px] font-bold uppercase">
-            <span className="font-mono">▸</span>
-            <span>Beginner Friendly</span>
-          </div>
-        )}
-        {goodFirstIssue && (
-          <div className="flex items-center gap-2 bg-purple-500/5 border border-purple-500/10 text-purple-400 px-3 py-1.5 rounded-[6px] text-[10px] font-bold uppercase">
-            <span className="font-mono">#</span>
-            <span>Good First Issues Available</span>
-          </div>
-        )}
       </div>
     </div>
   );

@@ -3,71 +3,192 @@
 @theme {
   --color-bg-app: var(--background);
   --color-surface-app: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-border-app: var(--border);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
   --color-accent-app: var(--accent);
   --color-accent-bg: var(--accent-bg);
+  --color-accent-hover: var(--accent-hover);
 
-  --font-sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "Geist Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  
-  --radius-app: 6px;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", "Fira Code", "IBM Plex Mono", Menlo, Monaco, Consolas, monospace;
+
+  --radius-app: 4px;
+  --radius-sm: 3px;
 }
 
 :root {
-  /* Default Dark Mode (Premium desaturated charcoal) */
-  --background: #0d0e10;
-  --surface: #131418;
-  --border: #202227;
-  --text-primary: #eaeaea;
-  --text-secondary: #8e939e;
+  /* Dark mode — premium desaturated charcoal */
+  --background: #0c0d0f;
+  --surface: #111316;
+  --surface-2: #16181d;
+  --border: #1e2128;
+  --text-primary: #e8e9eb;
+  --text-secondary: #8a909e;
+  --text-muted: #4a5063;
   --accent: #38bdf8;
-  --accent-bg: rgba(56, 189, 248, 0.1);
+  --accent-hover: #7dd3fc;
+  --accent-bg: rgba(56, 189, 248, 0.08);
 }
 
-/* Optional Light mode class if toggled */
 .light {
-  --background: #fafaf9;
+  --background: #f8f9fa;
   --surface: #ffffff;
-  --border: #e4e4e7;
-  --text-primary: #1a1b1e;
-  --text-secondary: #71717a;
+  --surface-2: #f1f3f5;
+  --border: #dde1e7;
+  --text-primary: #1a1d23;
+  --text-secondary: #5c6370;
+  --text-muted: #9aa0ad;
   --accent: #0284c7;
-  --accent-bg: rgba(2, 132, 199, 0.08);
+  --accent-hover: #0369a1;
+  --accent-bg: rgba(2, 132, 199, 0.07);
+}
+
+/* ── Base ──────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background-color: var(--background);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Consistent theme transitions */
+/* Subtle dot-grid background texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--text-muted) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Bring content above the grid */
+#__next,
+main,
+nav,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Transitions ──────────────────────────────────── */
 *, *::before, *::after {
-  border-color: var(--border);
-  transition-property: background-color, border-color, text-color, fill, stroke, opacity, box-shadow, transform;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 150ms;
+  box-sizing: border-box;
 }
 
-/* Custom scrollbars */
+a, button, input, select, textarea {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 120ms;
+}
+
+/* ── Selection ────────────────────────────────────── */
+::selection {
+  background: rgba(56, 189, 248, 0.25);
+  color: var(--text-primary);
+}
+
+/* ── Focus Rings ──────────────────────────────────── */
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Scrollbars ───────────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: transparent;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--border);
-  border-radius: var(--radius-app);
+  border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--text-secondary);
+  background: var(--text-muted);
 }
 
-/* Utility to ensure monospace numbers and tags */
-.font-mono-custom {
+/* ── Dividers ─────────────────────────────────────── */
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ── Card hover glow accent ───────────────────────── */
+.card-accent-hover {
+  position: relative;
+  overflow: hidden;
+}
+.card-accent-hover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.card-accent-hover:hover::before {
+  opacity: 1;
+}
+
+/* ── Monospace utility ────────────────────────────── */
+.font-mono-app {
   font-family: var(--font-mono);
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* ── Cursor blink ─────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--accent);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1.2s step-end infinite;
+}
+
+/* ── Fade-in ──────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+.animate-fadein {
+  animation: fadeInUp 280ms ease both;
+}
+
+/* ── Row hover for list view ──────────────────────── */
+.list-row {
+  position: relative;
+}
+.list-row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--border);
 }
