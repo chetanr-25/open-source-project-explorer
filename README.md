@@ -30,12 +30,6 @@ To get the project running locally:
    ```
 4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Screenshots
-* **Home Page**: ![Home Page](./screenshots/home.png)
-* **Projects Listing**: ![Projects Listing](./screenshots/projects.png)
-* **Project Details**: ![Project Details](./screenshots/details.png)
-* **Bookmarked Projects**: ![Saved Projects](./screenshots/saved.png)
-
 ### Live Demo
 Live Demo: https://open-source-project-explorer-beta.vercel.app/
 
